@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 校园猫咪观察站</title>
+    <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="warm-design.css">
+<link rel="stylesheet" href="background-slideshow.css"><link rel="stylesheet" href="avi-assistant.css"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="welcome.css">
+<script src="background-slideshow.js" defer></script>
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<header class="navbar">
+    <div class="container">
+        <div class="logo">
+            <span class="logo-icon"><img src="media/logo.webp" alt="" width="46" height="36" draggable="false"></span>
+            <span class="logo-text">猫屿学院</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#home" class="nav-link active">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg></span> 首页
+            </a>
+            <a href="#cats" class="nav-link">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V3l6 4h4l6-4v10a8 8 0 0 1-16 0z"/><path d="M8 12h.01M16 12h.01M10 16h4"/></svg></span> 猫咪档案
+            </a>
+            <a href="#map" class="nav-link">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg></span> 猫咪地图
+            </a>
+            <a href="#gallery" class="nav-link">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12" r="3"/><path d="m7 5 2-3h6l2 3"/></svg></span> 照片墙
+            </a>
+        </nav>
+        <div class="account-menu">
+            <button type="button" id="accountProfileButton" class="account-profile-button" aria-haspopup="dialog" aria-controls="profileDialog" title="编辑个人资料">
+                <span class="account-avatar-wrap">
+                    <img id="accountAvatar" class="account-avatar" alt="" hidden>
+                    <span id="accountAvatarFallback" class="account-avatar-fallback" aria-hidden="true"></span>
+                </span>
+                <span id="accountName"></span>
+            </button>
+            <button type="button" onclick="logout()">退出登录</button>
+        </div>
+    </div>
+</header>
+
+<!-- 主内容区 -->
+<main class="main-content">
+
+    <!-- 首页 -->
+    <section id="home" class="section active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <p class="hero-eyebrow">MAOYU CAMPUS / 校园猫咪观察站</p><h1 class="hero-title">
+                    <span class="wave"></span>在校园转角，<br>遇见一份小小的温暖。
+                </h1>
+                <p class="hero-subtitle">这里有 <span class="highlight" id="catCount">加载中</span> 可爱的猫咪等你来认识</p>
+
+                <div class="action-cards">
+                    <div class="action-card" onclick="showSection('cats')">
+                        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V3l6 4h4l6-4v10a8 8 0 0 1-16 0z"/><path d="M8 12h.01M16 12h.01M10 16h4"/></svg></div>
+                        <h3>认识猫咪们</h3>
+                        <p>查看详细档案</p>
+                        <button class="card-btn">查看更多 →</button>
+                    </div>
+
+                    <div class="action-card" onclick="showSection('map')">
+                        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg></div>
+                        <h3>猫咪地图</h3>
+                        <p>找到它们的位置</p>
+                        <button class="card-btn">查看地图 →</button>
+                    </div>
+
+                    <div class="action-card" onclick="showSection('gallery')">
+                        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12" r="3"/><path d="m7 5 2-3h6l2 3"/></svg></div>
+                        <h3>照片墙</h3><p>分享校园里的可爱瞬间</p><button class="card-btn">看看照片 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="art-ribbon" aria-label="校园猫咪照片"><div class="art-track"><div class="photo-strip-group"><img src="media/photo-0.webp" alt="校园猫咪照片 1" loading="lazy" width="270" height="220"><img src="media/photo-1.webp" alt="校园猫咪照片 2" loading="lazy" width="270" height="220"><img src="media/photo-2.webp" alt="校园猫咪照片 3" loading="lazy" width="270" height="220"><img src="media/photo-3.webp" alt="校园猫咪照片 4" loading="lazy" width="270" height="220"><img src="media/photo-4.webp" alt="校园猫咪照片 5" loading="lazy" width="270" height="220"></div><div class="photo-strip-group" aria-hidden="true"><img src="media/photo-0.webp" alt="校园猫咪照片 1" loading="lazy" width="270" height="220"><img src="media/photo-1.webp" alt="校园猫咪照片 2" loading="lazy" width="270" height="220"><img src="media/photo-2.webp" alt="校园猫咪照片 3" loading="lazy" width="270" height="220"><img src="media/photo-3.webp" alt="校园猫咪照片 4" loading="lazy" width="270" height="220"><img src="media/photo-4.webp" alt="校园猫咪照片 5" loading="lazy" width="270" height="220"></div></div></div>
+        <!-- 每日猫咪 -->
+        <div class="container">
+            <div class="section-header">
+                <h2>明星猫咪</h2>
+            </div>
+            <div class="daily-cat" id="dailyCat"><p>正在加载推荐猫咪...</p></div>
+        </div>
+    </section>
+
+    <!-- 猫咪档案页 -->
+    <section id="cats" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2> 猫咪档案馆</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterCats('all', this)">全部</button>
+                    <button class="filter-btn" onclick="filterCats('friendly', this)">亲人</button>
+                    <button class="filter-btn" onclick="filterCats('shy', this)">害羞</button>
+                    <button class="filter-btn" onclick="filterCats('orange', this)">橘猫</button>
+                </div>
+            </div>
+
+            <button type="button" class="detail-btn" id="addCatButton" hidden onclick="openCatForm()">＋ 新增猫咪档案</button>
+            <p id="catStatus" role="status"></p>
+            <div class="cats-grid" id="catsGrid"></div>
+        </div>
+    </section>
+
+    <!-- 猫咪地图页 -->
+    <section id="map" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2> 猫咪分布地图</h2>
+            </div>
+            <p>华东师范大学（中北校区） · 上海市普陀区中山北路3663号</p>
+            <div class="campus-map-frame">
+                <button type="button" class="campus-paw-pull" onclick="pullCampusMap(this)" aria-label="回到中北校区" title="回到中北校区">
+                    <span class="paw-cord" aria-hidden="true"></span>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="15" cy="23" rx="7" ry="10" transform="rotate(-25 15 23)"/><ellipse cx="28" cy="15" rx="7" ry="10"/><ellipse cx="43" cy="17" rx="7" ry="10" transform="rotate(15 43 17)"/><ellipse cx="53" cy="29" rx="7" ry="9" transform="rotate(30 53 29)"/><path d="M16 47c0-9 10-19 17-19s19 13 19 21c0 13-13 5-19 5s-17 6-17-7Z"/></svg>
+                    <span class="paw-caption">回到中北校区</span>
+                </button>
+                <div id="campusMap" aria-label="华东师范大学中北校区高德地图"></div>
+                <div class="map-cat-wrap">
+                    <img class="map-watercolor-cat" src="art/map-cat.webp" alt="地图右下角的小猫" tabindex="0" aria-describedby="mapStatus" draggable="false">
+                    <p id="mapStatus" class="campus-map-note" role="status">进入此页后加载高德在线地图。</p>
+                </div>
+            </div>
+            <ul id="campusSpotList" class="campus-spots"></ul>
+        </div>
+    </section>
+
+    <!-- 照片墙页面 -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2> 照片墙</h2>
+                <button class="upload-btn" onclick="showUploadModal()">
+                     上传照片
+                </button>
+            </div>
+
+            <div id="photoGallery" class="gallery-grid">
+                <!-- 照片将通过JavaScript动态加载 -->
+                <p class="no-data">加载中...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 上传照片模态框 -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUploadModal()">&times;</span>
+            <h2>上传猫咪照片</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="photoFile">选择照片 *</label>
+                    <input type="file" id="photoFile" accept="image/*" required>
+                    <small style="color: #999; font-size: 12px;">
+                        支持 JPG、PNG、GIF 格式，最大 10MB
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="photoDescription">照片描述</label>
+                    <input type="text" id="photoDescription" placeholder="描述一下这张照片...（可选）" maxlength="200">
+                </div>
+
+                <div class="form-group">
+                    <label for="uploaderName">你的昵称</label>
+                    <input type="text" id="uploaderName" placeholder="留下你的昵称（可选）" maxlength="50">
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    上传照片
+                </button>
+            </form>
+        </div>
+    </div>
+
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <p> 华东师范大学校园猫咪观察站</p>
+        <p>用爱守护每一只校园小天使</p>
+        <p style="margin-top: 10px; font-size: 14px; color: #999;">
+            Maoyu Campus · 用心记录每一次相遇
+        </p>
+    </div>
+</footer>
+
+<!-- Avi：AI 助手界面精灵 -->
+<div id="aviDock" class="avi-dock">
+    <section id="aviChatPanel" class="avi-chat-panel" role="dialog" aria-modal="false" aria-labelledby="aviChatTitle" hidden>
+        <div class="ai-chat-container">
+            <div class="chat-header" title="按住拖动聊天框">
+                <img class="chat-avatar avi-chat-avatar" src="art/avi/look.webp" alt="" draggable="false">
+                <div class="avi-chat-heading">
+                    <h3 id="aviChatTitle">艾维（Avi） · 猫咪知识小助手</h3>
+                    <p class="chat-status">在线 · 随时为你解答</p>
+                </div>
+                <button type="button" class="avi-chat-close" aria-label="关闭对话" onclick="closeAviChat(true)">×</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+                <div class="message bot-message">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <p>你好！我是艾维（Avi），猫咪知识小助手。</p>
+                        <p>关于校园猫咪的位置、习性与健康，都可以问我哦：</p>
+                        <ul>
+                            <li>猫咪的位置和习性</li>
+                            <li>如何正确投喂猫咪</li>
+                            <li>猫咪健康知识</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-questions">
+                <button class="quick-btn" onclick="askQuestion('橘子在哪里？')">橘子在哪里？</button>
+                <button class="quick-btn" onclick="askQuestion('如何安全投喂猫咪？')">如何安全投喂？</button>
+                <button class="quick-btn" onclick="askQuestion('猫咪生病了怎么办？')">猫咪生病了怎么办？</button>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" class="chat-input" placeholder="问问艾维（Avi）关于校园猫咪的问题..." onkeypress="handleEnter(event)">
+                <button class="send-btn" onclick="sendMessage()">发送</button>
+            </div>
+        </div>
+    </section>
+
+    <button id="aviSprite" class="avi-sprite" type="button" aria-label="和艾维（Avi）聊聊天" aria-controls="aviChatPanel" aria-expanded="false" title="点击和艾维（Avi）聊天，按住可拖动">
+        <span class="avi-sprite-hint" aria-hidden="true">点我和艾维（Avi）聊天呀～</span>
+        <img id="aviSpriteImage" class="avi-sprite-image" src="art/avi/sit.webp" alt="" width="512" height="489" draggable="false">
+        <span class="avi-sprite-name">艾维（Avi）</span>
+    </button>
+</div>
+
+<script src="auth.js"></script>
+<script src="campus-map.js"></script>
+<script src="script.js"></script>
+<dialog id="catDialog" class="cat-dialog">
+    <form id="catForm">
+        <button type="button" class="cat-dialog-close" aria-label="关闭档案编辑" onclick="closeCatForm()">×</button>
+        <h2 id="catFormTitle">新增猫咪档案</h2>
+        <input type="hidden" id="catId">
+        <label>名字 *<input id="catName" required maxlength="50"></label>
+        <label>位置 *<input id="catLocation" required maxlength="100"></label>
+        <label>介绍<textarea id="catDescription" maxlength="10000" rows="4"></textarea></label>
+        <label>图片地址<input id="catImage" maxlength="500" placeholder="https://… 或 /uploads/…"></label>
+        <small>保存图片链接；留空时使用默认图片。</small>
+        <label>毛色<input id="catColor" maxlength="20" placeholder="例如：橘猫"></label>
+        <label><input type="checkbox" id="catFriendly" checked> 亲人</label>
+        <p id="catFormStatus" role="status"></p>
+        <button type="submit" class="detail-btn" id="catSave">保存档案</button>
+        <button type="button" onclick="closeCatForm()">取消</button>
+    </form>
+</dialog>
+
+<dialog id="profileDialog" class="profile-dialog" aria-labelledby="profileTitle">
+    <form id="profileForm" novalidate>
+        <button type="button" class="profile-dialog-close" aria-label="关闭个人资料" onclick="closeProfileDialog()">×</button>
+        <h2 id="profileTitle">我的资料</h2>
+        <div class="profile-summary">
+            <div class="profile-avatar-preview" id="profileAvatarPreview">
+                <img id="profileAvatarImage" alt="" hidden>
+                <span id="profileAvatarFallback" class="profile-avatar-fallback" aria-hidden="true"></span>
+            </div>
+            <div class="profile-summary-text">
+                <h3 id="profileUsername"></h3>
+                <p class="profile-role" id="profileRole"></p>
+                <p class="profile-stats">
+                    <span>登录 <strong id="profileLoginDays">0</strong> 天</span>
+                    <span>加入校园 <strong id="profileJoinedDays">0</strong> 天</span>
+                </p>
+            </div>
+        </div>
+
+        <label class="profile-field">头像
+            <input type="file" id="profileAvatarInput" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif">
+        </label>
+        <small class="profile-hint">支持 JPG、PNG、WebP、GIF，最大 5MB</small>
+
+        <label class="profile-field">生日
+            <input type="date" id="profileBirthday" name="birthday">
+        </label>
+
+        <label class="profile-field">个性签名
+            <textarea id="profileBio" name="bio" maxlength="200" rows="3" placeholder="写一句想说的话吧…"></textarea>
+        </label>
+
+        <p id="profileStatus" role="status"></p>
+        <div class="profile-actions">
+            <button type="submit" class="detail-btn" id="profileSave">保存资料</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="welcomeDialog" class="welcome-dialog" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+        <button type="button" class="welcome-close" aria-label="关闭欢迎卡片" onclick="closeWelcomeDialog()">×</button>
+        <div class="welcome-brand">
+            <img src="media/logo.webp" alt="" width="34" height="26">
+            <span>猫屿学院</span>
+        </div>
+        <img class="welcome-avi" src="art/avi/welcome.webp" alt="艾维（Avi）小猫" width="512" height="441" draggable="false">
+        <h2 id="welcomeTitle" class="welcome-title">欢迎你来到猫屿学院，<br>这是我们认识的第 <span id="welcomeDay">1</span> 天！喵喵喵</h2>
+        <p id="welcomeGreeting" class="welcome-greeting" aria-live="polite">艾维正在想一句新的问候…</p>
+        <button type="button" class="welcome-enter" onclick="closeWelcomeDialog()">喵～进去看看</button>
+    </div>
+</dialog>
+</body>
+</html>

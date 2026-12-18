@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · 猫屿学院</title><link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="background-slideshow.css">
+<script src="background-slideshow.js" defer></script>
+</head>
+<body class="auth-page"><main class="auth-card"><div class="auth-logo"><img src="media/logo.webp" alt="猫屿学院 logo" width="64" height="50"></div><p class="auth-eyebrow">MAOYU CAMPUS</p><h1>欢迎来到猫屿学院</h1><p class="auth-intro">登录，认识校园里的毛茸茸邻居。</p>
+<div class="auth-tabs" role="tablist"><button type="button" id="loginTab" class="active" role="tab" aria-selected="true">登录</button><button type="button" id="registerTab" role="tab" aria-selected="false">注册账号</button></div>
+<form id="authForm"><label for="username">用户名</label><input id="username" name="username" required minlength="2" maxlength="32" autocomplete="username" placeholder="输入用户名">
+<label for="password">密码</label><input id="password" name="password" type="password" required minlength="6" maxlength="72" autocomplete="current-password" placeholder="输入密码">
+<div id="confirmGroup" hidden><label for="confirmPassword">确认密码</label><input id="confirmPassword" type="password" minlength="6" maxlength="72" autocomplete="new-password" placeholder="再次输入密码"></div>
+<p id="authStatus" role="status" aria-live="polite"></p><button type="submit" id="authSubmit">登录</button></form>
+<p class="auth-footnote">新朋友请先注册喵~</p></main><script src="auth.js"></script></body></html>

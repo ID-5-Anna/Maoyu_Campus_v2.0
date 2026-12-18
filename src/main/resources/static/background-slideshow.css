@@ -1,0 +1,15 @@
+/* Fixed viewport watercolor layers: opacity applies only to artwork. */
+body{isolation:isolate;background:#fff6dc}
+.watercolor-backdrop{position:fixed;inset:var(--watercolor-top,0px) 0 0;z-index:-1;pointer-events:none;overflow:hidden;background:#fff4d5}
+.watercolor-slide{position:absolute;inset:0;background-size:cover;background-position:center top;transform-origin:center top;opacity:0;transform:translate3d(4%,0,0) scale(1.1);transition:opacity 2.8s ease,transform 14s linear;will-change:opacity,transform}
+.watercolor-slide.is-visible{opacity:.48;transform:translate3d(-3%,0,0) scale(1.1)}
+.watercolor-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,#fff7de26,#fff9e833)}
+body .hero-section{background:transparent;border-bottom:1px solid #d9c9a455}
+body.auth-page{background:transparent}
+.auth-card{background:#fffdf6ed}
+.art-ribbon{background:#fff7e09c}
+.action-cards{max-width:860px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.action-card{min-width:0}.photo-strip-group{display:flex;gap:24px;flex-shrink:0;padding-right:24px}.art-track{gap:0}.art-track img{width:270px;height:220px;border-radius:20px;object-fit:cover;opacity:1;box-shadow:0 6px 20px #59401b12}
+@media(max-width:900px){.action-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-card{margin-left:0}}
+@media(max-width:480px){.action-cards{grid-template-columns:1fr}.art-track img{width:210px;height:185px}}
+@media(prefers-reduced-motion:reduce){.watercolor-slide{transition:none;transform:none;will-change:auto}.art-track{animation:none}}

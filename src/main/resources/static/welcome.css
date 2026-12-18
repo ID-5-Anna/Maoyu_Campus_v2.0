@@ -1,0 +1,175 @@
+/* The welcome card shown after each successful login. */
+.welcome-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 28px;
+    background: transparent;
+    color: #493d2d;
+}
+
+.welcome-dialog:not([open]) {
+    display: none !important;
+}
+
+.welcome-dialog[open] {
+    display: block;
+}
+
+.welcome-dialog::backdrop {
+    background: #3f2a1044;
+    backdrop-filter: blur(4px);
+}
+
+.welcome-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 30px 26px;
+    overflow: hidden;
+    border: 1px solid #e6d3ad;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #fffdf8, #fff5df);
+    box-shadow: 0 30px 90px #4b321744;
+}
+
+.welcome-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #846b3d;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.welcome-close:hover {
+    background: #f4e5be;
+}
+
+.welcome-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #8a6a2f;
+    font-family: Georgia, 'Microsoft YaHei', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.welcome-brand img {
+    display: block;
+    width: 34px;
+    height: auto;
+}
+
+.welcome-avi {
+    display: block;
+    width: min(360px, 86%);
+    height: auto;
+    max-height: 310px;
+    margin: 2px auto 4px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 16px #6b4b1720);
+}
+
+.welcome-title {
+    margin: 4px 0 10px;
+    color: #493d2d;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.welcome-greeting {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid #eadfc9;
+    border-radius: 16px;
+    background: #fffdf7;
+    color: #6d5630;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.welcome-greeting.is-loading {
+    opacity: .6;
+    animation: welcome-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes welcome-pulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+}
+
+.welcome-enter {
+    min-height: 44px;
+    padding: 11px 28px;
+    border: 1px solid #dfc282;
+    border-radius: 999px;
+    background: #eed394;
+    color: #49391d;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.welcome-enter:hover {
+    background: #f2d99e;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .welcome-card {
+        padding: 22px 18px 20px;
+    }
+
+    .welcome-brand img {
+        width: 28px;
+    }
+
+    .welcome-avi {
+        width: min(300px, 92%);
+    }
+
+    .welcome-title {
+        font-size: 19px;
+        line-height: 1.7;
+    }
+
+    .welcome-greeting {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-greeting.is-loading {
+        animation: none;
+    }
+
+    .welcome-enter {
+        transition: none;
+    }
+}
