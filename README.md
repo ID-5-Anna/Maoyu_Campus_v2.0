@@ -15,9 +15,6 @@
 
   <img width="3064" height="1722" alt="35105d4fd2d3bc55f3700924732aee4f" src="https://github.com/user-attachments/assets/374b0c2c-785f-45fe-aed6-8ed4babb25a0" />
 
-- **艾维（Avi）界面精灵**：可拖动的界面小猫，点击弹出支持 Markdown 的智能问答窗口；用户消息使用个人资料头像
-
-  <img width="854" height="523" alt="image" src="https://github.com/user-attachments/assets/9afa30af-9004-456b-8cc9-9bd4675c43c1" />
   
 - **登录欢迎卡片**：每次成功登录后弹出艾维（Avi）欢迎卡片，并实时生成一句不重复的 AI 问候语
 
