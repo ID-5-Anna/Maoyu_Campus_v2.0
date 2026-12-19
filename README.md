@@ -1,15 +1,31 @@
-# 🐱 校园猫咪观察站
+# 猫屿学院 | 校园猫咪观察站
 
 一个用于记录和分享校园流浪猫信息的 Web 应用。
 
-## ✨ 功能特性
+## 页面展示
 
-- 🏠 **首页展示**：展示推荐猫咪和快捷入口
-- 🐱 **猫咪档案**：查看所有猫咪的详细信息
-- 📍 **猫咪地图**：在地图上查看猫咪的位置
-- 🐱 **艾维（Avi）界面精灵**：可拖动的界面小猫，点击弹出支持 Markdown 的智能问答窗口；用户消息使用个人资料头像
-- 👋 **登录欢迎卡片**：每次成功登录后弹出艾维（Avi）欢迎卡片，并实时生成一句不重复的 AI 问候语
-- 📸 **照片墙**：上传和分享猫咪照片
+- **首页展示**：展示推荐猫咪和快捷入口
+  <img width="3072" height="1728" alt="128383757886793b856f3a04a9f44c7b" src="https://github.com/user-attachments/assets/1f2c1a86-140d-448f-85b7-21ed5a633ccb" />
+
+- **猫咪档案**：查看所有猫咪的详细信息
+
+  <img width="3072" height="1732" alt="2a37804dc018cab76b9d415869e72667" src="https://github.com/user-attachments/assets/f4d413cb-5659-4ced-be0f-0b1b9e94dd83" />
+
+- **猫咪地图**：在地图上查看猫咪的位置
+
+  <img width="3064" height="1722" alt="35105d4fd2d3bc55f3700924732aee4f" src="https://github.com/user-attachments/assets/374b0c2c-785f-45fe-aed6-8ed4babb25a0" />
+
+- **艾维（Avi）界面精灵**：可拖动的界面小猫，点击弹出支持 Markdown 的智能问答窗口；用户消息使用个人资料头像
+
+  <img width="854" height="523" alt="image" src="https://github.com/user-attachments/assets/9afa30af-9004-456b-8cc9-9bd4675c43c1" />
+  
+- **登录欢迎卡片**：每次成功登录后弹出艾维（Avi）欢迎卡片，并实时生成一句不重复的 AI 问候语
+
+  <img width="3068" height="1736" alt="0ecbf306f1583a50b06645c0dd11eaa4" src="https://github.com/user-attachments/assets/deb6487c-1f22-4aa3-8afe-247ecb222414" />
+
+- **照片墙**：上传和分享猫咪照片
+  <img width="3072" height="1728" alt="8185efe7a289aa1182bdab800e48db88" src="https://github.com/user-attachments/assets/45a3309f-4b90-4d7a-915e-58f9e60d7fd2" />
+
 
 ## 🛠️ 技术栈
 
