@@ -39,3 +39,6 @@ build/
 
 # Runtime user uploads (photos and avatars)
 uploads/
+
+# Local experiment reports
+/report/
